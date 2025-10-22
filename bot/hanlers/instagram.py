@@ -22,7 +22,7 @@ async def insta_handler(message: Message, state: FSMContext):
 @instagram.message(States.instagram)
 async def get_instagram_audio(message: Message, state: FSMContext):
     url = message.text.strip()
-    if not url.startswith("https://www.instagram.com/p/"):
+    if not url.startswith("https://www.instagram.com/"):
         await message.answer(text='Iltimos, Instagram linkini yuboring.')
         return
     await message.answer("🔄 Musiqa yuklanmoqda...")

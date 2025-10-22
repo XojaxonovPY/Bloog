@@ -24,7 +24,7 @@ def clean_filename(name: str) -> str:
 @you_tobe.message(States.you_tobe)
 async def download_music_by_url(message: Message, state: FSMContext):
     url = message.text.strip()
-    if not url.startswith("https://www.youtube.com/watch?v="):
+    if not url.startswith("https://www.youtube.com/"):
         await message.answer(text='Iltimos, YouTube linkini yuboring.')
         return
     await message.answer("🔎 Musiqa yuklanmoqda, biroz kuting...")
