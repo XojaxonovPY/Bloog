@@ -24,6 +24,9 @@ def clean_filename(name: str) -> str:
 @you_tobe.message(States.you_tobe)
 async def download_music_by_url(message: Message, state: FSMContext):
     url = message.text.strip()
+    if not url.startswith("https://www.youtube.com/watch?v="):
+        await message.answer(text='Iltimos, YouTube linkini yuboring.')
+        return
     await message.answer("🔎 Musiqa yuklanmoqda, biroz kuting...")
 
     try:
@@ -53,7 +56,7 @@ async def download_music_by_url(message: Message, state: FSMContext):
         os.remove(new_file)
 
     except Exception as e:
-        await message.answer(f"❌ Xatolik yuz berdi: {str(e)}")
+        await message.answer(f"❌ Xatolik yuz berdi musiqa topilmadi")
 
     finally:
         await state.clear()
