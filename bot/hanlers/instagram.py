@@ -22,10 +22,8 @@ async def insta_handler(message: Message, state: FSMContext):
 @instagram.message(States.instagram)
 async def get_instagram_audio(message: Message, state: FSMContext):
     url = message.text.strip()
-    if not url.startswith("https://www.instagram.com/"):
-        await message.answer(text='Iltimos, Instagram linkini yuboring.')
-        return
     await message.answer("🔄 Musiqa yuklanmoqda...")
+
     try:
         audio_path = "downloads/music.mp3"
         options = {
@@ -83,7 +81,7 @@ async def get_instagram_audio(message: Message, state: FSMContext):
         Path(file_name).unlink(missing_ok=True)
 
     except Exception as e:
-        await message.answer(f"❌ Xatolik yuz berdi mavjud musiqa topilmadi")
+        await message.answer(f"❌ Xatolik yuz berdi: {str(e)}")
 
     finally:
         await state.clear()
